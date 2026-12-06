@@ -212,8 +212,3 @@ INSERT INTO damage_categories (nama_jenis, deskripsi) VALUES
   ('Pecah','Kaca, keramik, atau komponen pecah'),
   ('Kebocoran','Kebocoran pipa, atap, atau AC'),
   ('Kelistrikan','Gangguan lampu, stop kontak, atau instalasi listrik');
-
--- Akun demo admin (admin / admin123), hash = SHA-256('fastrep|admin123') sama dengan fungsi H() di index.html.
--- Untuk produksi: ganti password & pakai bcrypt/argon2 di sisi server.
-INSERT INTO users (nama_pengguna, nama_lengkap, password_hash, role) VALUES
-  ('admin','Administrator','50f17f4964dc0e0de7babdb9cadc4838d20d2e1858187ef2234eae67e6688759','admin');
