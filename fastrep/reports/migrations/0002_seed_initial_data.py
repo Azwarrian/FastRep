@@ -1,11 +1,9 @@
 from django.db import migrations
-from reports.auth import hash_password
 
 
 def seed_initial_data(apps, schema_editor):
     ReportCategory = apps.get_model("reports", "ReportCategory")
     DamageCategory = apps.get_model("reports", "DamageCategory")
-    User = apps.get_model("reports", "User")
 
     categories = [
         ("Listrik", "💡", 1),
@@ -33,16 +31,6 @@ def seed_initial_data(apps, schema_editor):
             nama_jenis=nama,
             defaults={"deskripsi": deskripsi},
         )
-
-    if not User.objects.filter(nama_pengguna__iexact="admin").exists():
-        User.objects.create(
-            nama_pengguna="admin",
-            nama_lengkap="Administrator",
-            password_hash=hash_password("admin123"),
-            role="admin",
-            is_active=True,
-        )
-
 
 def unseed_initial_data(apps, schema_editor):
     pass
