@@ -1,4 +1,4 @@
-// Satu fungsi serverless Vercel untuk seluruh REST API FastRep.
+// Satu fungsi serverless untuk seluruh REST API FastRep (Vercel; di Netlify dibungkus netlify/functions/api.mjs).
 // vercel.json me-rewrite /api/* ke fungsi ini; router di bawah memetakan method + path.
 import { HttpError, readJson, send } from '../lib/http.js';
 import * as auth from '../lib/routes/auth.js';
@@ -18,7 +18,7 @@ const routes = [
     return {
       ok: Object.values(config).every(Boolean),
       service: 'fastrep-api',
-      environment: process.env.VERCEL_ENV || 'local',
+      environment: process.env.VERCEL_ENV || (process.env.NETLIFY ? 'netlify' : 'local'),
       config,
       time: new Date().toISOString(),
     };
