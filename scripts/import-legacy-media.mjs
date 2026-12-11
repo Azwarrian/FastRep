@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from './load-env.mjs';
 
-loadEnv();
+loadEnv({ quiet: true });
 const { db, BUCKET } = await import('../lib/supabase.js');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
