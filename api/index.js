@@ -8,7 +8,21 @@ import * as admin from '../lib/routes/admin.js';
 import { meta } from '../lib/routes/meta.js';
 
 const routes = [
-  ['GET', '/health', async () => ({ ok: true, service: 'fastrep-api', time: new Date().toISOString() })],
+  // Cek konfigurasi tanpa membocorkan nilai: true = variabel terbaca oleh server
+  ['GET', '/health', async () => {
+    const config = {
+      SUPABASE_URL: Boolean(process.env.SUPABASE_URL),
+      SUPABASE_SERVICE_ROLE_KEY: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+      APP_JWT_SECRET: (process.env.APP_JWT_SECRET || '').length >= 32,
+    };
+    return {
+      ok: Object.values(config).every(Boolean),
+      service: 'fastrep-api',
+      environment: process.env.VERCEL_ENV || 'local',
+      config,
+      time: new Date().toISOString(),
+    };
+  }],
 
   ['POST', '/auth/register', auth.register],
   ['POST', '/auth/login', auth.login],
